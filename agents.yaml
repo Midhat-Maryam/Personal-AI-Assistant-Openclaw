@@ -1,0 +1,31 @@
+
+
+agents:
+  - name: PlanningAgent
+    responsibility: >
+      Manages reminders, deadlines, and task lists. Handles anything time-based
+      or action-item related.
+    skills:
+      - reminder-skill
+      - task-extraction-skill
+    channels:
+      - discord
+
+  - name: ResearchAgent
+    responsibility: >
+      Reads and summarizes papers, articles, or saved links. Hands off extracted
+      findings to PlanningAgent when the user wants a task list generated from them.
+    skills:
+      - summarizer-skill
+    channels:
+      - discord
+
+  - name: ReportAgent
+    responsibility: >
+      Combines outputs from ResearchAgent and PlanningAgent into a single
+      formatted weekly report/message sent back to the user.
+    skills:
+      - summarizer-skill
+      - task-extraction-skill
+    channels:
+      - discord
